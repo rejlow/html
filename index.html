@@ -1212,10 +1212,12 @@
                     </div>
                 </div>
                 <div class="contact-form reveal">
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group"><label>Ник в игре</label><input type="text" placeholder="Steve" required></div>
-                        <div class="form-group"><label>Email</label><input type="email" placeholder="steve@gmail.com" required></div>
-                        <div class="form-group"><label>Сообщение</label><textarea placeholder="Опиши свою проблему или предложение..." required></textarea></div>
+                    <form action="https://formsubmit.co/lopsancimitmongus607@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Новое сообщение с сайта CosmikBox">
+                        <input type="hidden" name="_template" value="table">
+                        <div class="form-group"><label>Ник в игре</label><input type="text" name="nick" placeholder="Steve" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="steve@gmail.com" required></div>
+                        <div class="form-group"><label>Сообщение</label><textarea name="message" placeholder="Опиши свою проблему или предложение..." required></textarea></div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">Отправить</button>
                     </form>
                 </div>
@@ -1354,10 +1356,12 @@
                     </div>
                 </div>
                 <div class="contact-form reveal">
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group"><label>Ник в игре</label><input type="text" placeholder="Steve" required></div>
-                        <div class="form-group"><label>Email</label><input type="email" placeholder="steve@gmail.com" required></div>
-                        <div class="form-group"><label>Сообщение</label><textarea placeholder="Опиши проблему или предложение..." required></textarea></div>
+                    <form action="https://formsubmit.co/lopsancimitmongus607@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Новое сообщение с сайта CosmikBox">
+                        <input type="hidden" name="_template" value="table">
+                        <div class="form-group"><label>Ник в игре</label><input type="text" name="nick" placeholder="Steve" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="steve@gmail.com" required></div>
+                        <div class="form-group"><label>Сообщение</label><textarea name="message" placeholder="Опиши проблему или предложение..." required></textarea></div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">Отправить</button>
                     </form>
                 </div>
@@ -1480,12 +1484,6 @@
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
 
-        // ==================== ФОРМА ====================
-        function handleSubmit(e) {
-            e.preventDefault();
-            alert('Спасибо! Мы получили твоё сообщение и ответим в ближайшее время.');
-            e.target.reset();
-        }
     </script>
 
 </body>
