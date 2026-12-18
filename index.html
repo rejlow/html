@@ -715,6 +715,21 @@
             margin-bottom: 1rem;
         }
 
+        .form-status {
+            min-height: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .form-status.success {
+            color: #00ff88;
+        }
+
+        .form-status.error {
+            color: #ff6b6b;
+        }
+
         .form-group label {
             display: block;
             margin-bottom: 0.4rem;
@@ -1212,11 +1227,15 @@
                     </div>
                 </div>
                 <div class="contact-form reveal">
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group"><label>Ник в игре</label><input type="text" placeholder="Steve" required></div>
-                        <div class="form-group"><label>Email</label><input type="email" placeholder="steve@gmail.com" required></div>
-                        <div class="form-group"><label>Сообщение</label><textarea placeholder="Опиши свою проблему или предложение..." required></textarea></div>
+                    <form action="https://formsubmit.co/lopsancimitmongus607@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Новое сообщение с сайта CosmikBox">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="form-group"><label>Ник в игре</label><input type="text" name="nick" placeholder="Steve" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="steve@gmail.com" required></div>
+                        <div class="form-group"><label>Сообщение</label><textarea name="message" placeholder="Опиши свою проблему или предложение..." required></textarea></div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">Отправить</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -1354,11 +1373,15 @@
                     </div>
                 </div>
                 <div class="contact-form reveal">
-                    <form onsubmit="handleSubmit(event)">
-                        <div class="form-group"><label>Ник в игре</label><input type="text" placeholder="Steve" required></div>
-                        <div class="form-group"><label>Email</label><input type="email" placeholder="steve@gmail.com" required></div>
-                        <div class="form-group"><label>Сообщение</label><textarea placeholder="Опиши проблему или предложение..." required></textarea></div>
+                    <form action="https://formsubmit.co/lopsancimitmongus607@gmail.com" method="POST">
+                        <input type="hidden" name="_subject" value="Новое сообщение с сайта CosmikBox">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <div class="form-group"><label>Ник в игре</label><input type="text" name="nick" placeholder="Steve" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="steve@gmail.com" required></div>
+                        <div class="form-group"><label>Сообщение</label><textarea name="message" placeholder="Опиши проблему или предложение..." required></textarea></div>
                         <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 0.8rem;">Отправить</button>
+                        <p class="form-status" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -1480,12 +1503,46 @@
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
 
-        // ==================== ФОРМА ====================
-        function handleSubmit(e) {
-            e.preventDefault();
-            alert('Спасибо! Мы получили твоё сообщение и ответим в ближайшее время.');
-            e.target.reset();
-        }
+        document.querySelectorAll('.contact-form form').forEach(form => {
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+
+                const button = form.querySelector('button[type="submit"]');
+                const status = form.querySelector('.form-status');
+                const endpoint = form.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
+                const data = Object.fromEntries(new FormData(form));
+
+                button.disabled = true;
+                status.className = 'form-status';
+                status.textContent = 'Отправка...';
+
+                try {
+                    const response = await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    const result = await response.json();
+
+                    const succeeded = result.success === true || result.success === 'true';
+                    if (!response.ok || !succeeded) {
+                        throw new Error(result.message || 'Ошибка отправки');
+                    }
+
+                    form.reset();
+                    status.classList.add('success');
+                    status.textContent = 'Сообщение отправлено. Спасибо!';
+                } catch (error) {
+                    status.classList.add('error');
+                    status.textContent = 'Не удалось отправить сообщение. Попробуйте ещё раз.';
+                } finally {
+                    button.disabled = false;
+                }
+            });
+        });
     </script>
 
 </body>
